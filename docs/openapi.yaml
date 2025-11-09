@@ -1,0 +1,27 @@
+openapi: 3.0.3
+info:
+  title: AMR Fleet Manager API (Draft)
+  version: 0.1.0
+paths:
+  /api/v1/robots:
+    get:
+      summary: List robots
+      responses:
+        '200':
+          description: OK
+  /api/v1/missions:
+    post:
+      summary: Create mission
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                robotId: { type: string }
+                target: { type: string }
+      responses:
+        '201': { description: Created }
+        '409': { description: Conflict }
+        '422': { description: Unprocessable entity }
